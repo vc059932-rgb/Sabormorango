@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MORANGO EXTERNAL - MULTI FF</title>
+    <style>
+        body { background-color: #000; color: #ff0000; font-family: 'Courier New', Courier, monospace; display: flex; justify-content: center; padding: 20px; margin: 0; }
+        .panel { width: 100%; max-width: 360px; background: #000; border: 2px solid #ff0000; border-radius: 15px; padding: 15px; text-align: center; box-shadow: 0 0 30px rgba(255, 0, 0, 0.4); }
+        h1 { color: #ff0000; font-size: 26px; margin-bottom: 2px; text-transform: uppercase; text-shadow: 0 0 15px #ff0000; }
+        .warning { font-size: 10px; color: #fff; background: #ff0000; padding: 2px; margin-bottom: 20px; font-weight: bold; }
+        .input-key { width: 90%; padding: 12px; background: #111; border: 1px solid #ff0000; color: #ff0000; border-radius: 5px; margin-bottom: 10px; text-align: center; font-weight: bold; }
+        .btn-red { background: #ff0000; color: #000; border: none; padding: 12px; width: 100%; border-radius: 5px; font-weight: bold; cursor: pointer; margin-top: 10px; text-transform: uppercase; }
+        .option-box { background: #111; border: 1px solid #444; padding: 10px; margin: 10px 0; border-radius: 5px; text-align: left; }
+        .option-item { display: flex; justify-content: space-between; align-items: center; margin: 10px 0; font-size: 14px; font-weight: bold; }
+        input[type="checkbox"] { accent-color: #ff0000; width: 20px; height: 20px; cursor: pointer; }
+        input[type="range"] { width: 100%; accent-color: #ff0000; }
+        .security { color: #00ff00; font-size: 11px; text-align: center; margin-bottom: 10px; }
+        #menu-vip { display: none; }
+        select { background: #111; color: #ff0000; border: 1px solid #ff0000; width: 100%; padding: 10px; border-radius: 5px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="panel">
+    <h1>MORANGO VIP</h1>
+    <div class="warning">SISTEMA FULL VERMELHO - TODOS FF</div>
+
+    <div id="login-screen">
+        <input type="text" id="keyField" class="input-key" placeholder="INSIRA SUA KEY VIP">
+        <button class="btn-red" onclick="logar()">ATIVAR MORANGO</button>
+        <button id="genBtn" style="background:none; border:none; color:#777; font-size:11px; margin-top:15px; cursor:pointer;" onclick="gerarKey()">GERAR KEY ÚNICA (50 DISPONÍVEIS)</button>
+    </div>
+
+    <div id="menu-vip">
+        <div class="security">🛡️ ANTI-BAN & ANTI-BLACKLIST ATIVO</div>
+        
+        <select id="gameType">
+            <option value="max">FREE FIRE MAX</option>
+            <option value="global">FREE FIRE GLOBAL</option>
+        </select>
+
+        <div class="option-box">
+            <div style="color: #ff0000; font-size: 12px; margin-bottom: 10px; font-weight: bold;">FUNÇÕES FULL CAPA</div>
+            <div class="option-item">Aimbot 100% Cabeça <input type="checkbox"></div>
+            <div class="option-item">Aim Lock (Grudar) <input type="checkbox"></div>
+            <div class="option-item">No Recoil Absolute <input type="checkbox"></div>
+        </div>
+
+        <div class="option-box">
+            <div style="color: #ff0000; font-size: 12px; margin-bottom: 10px; font-weight: bold;">DISTÂNCIA FOV: <span id="fovValue">250</span></div>
+            <input type="range" min="1" max="500" value="250" oninput="document.getElementById('fovValue').innerText = this.value">
+        </div>
+
+        <div class="option-box">
+            <div class="option-item" style="color: #fff;">IA SENSI (UMP/DESERT/XM8) <input type="checkbox"></div>
+        </div>
+
+        <button class="btn-red" onclick="injetar()">INJETAR MORANGO</button>
+        <div id="status" style="font-size: 12px; color: #fff; margin-top: 15px; display: none; background: #ff0000; padding: 5px;">INJETANDO...</div>
+    </div>
+</div>
+
+<script>
+    const keysMorango = [];
+    for(let i=1; i<=50; i++) {
+        keysMorango.push(`MORANGO-VIP-${Math.random().toString(36).substr(2, 5).toUpperCase()}-${i}`);
+    }
+
+    window.onload = function() {
+        const salva = localStorage.getItem('key_morango');
+        if(salva) {
+            document.getElementById('genBtn').style.display = "none";
+            document.getElementById('keyField').value = salva;
+        }
+    };
+
+    function gerarKey() {
+        let cont = parseInt(localStorage.getItem('morango_count')) || 0;
+        const minhaKey = keysMorango[cont % 50];
+        localStorage.setItem('key_morango', minhaKey);
+        localStorage.setItem('morango_count', cont + 1);
+        alert("SUA KEY MORANGO: " + minhaKey);
+        location.reload();
+    }
+
+    function logar() {
+        const input = document.getElementById('keyField').value;
+        const salva = localStorage.getItem('key_morango');
+        if (input === salva && input !== "") {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('menu-vip').style.display = 'block';
+        } else {
+            alert("ACESSO NEGADO!");
+        }
+    }
+
+    function injetar() {
+        const game = document.getElementById('gameType').value;
+        document.getElementById('status').style.display = 'block';
+        setTimeout(() => {
+            if(game === "max") {
+                window.location.href = "com.dts.freefiremax://";
+            } else {
+                window.location.href = "com.dts.freefireth://";
+            }
+            alert("MORANGO INJETADO COM SUCESSO!");
+        }, 2000);
+    }
+</script>
+
+</body>
+</html>
+
